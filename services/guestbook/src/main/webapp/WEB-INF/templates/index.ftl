@@ -14,21 +14,21 @@
             <button type="submit">Выйти</button>
         </form>
    </header>
-    <h2 id="hello_string">Привет, ${firstname}!</h2>
+    <h2 id="hello_string">Привет, ${firstname?html}!</h2>
     <table border=2 class="gb_table">
         <#list notes as note>
             <tr <#if note.recipient??>class="private_note"</#if>>
                 <td>
-                    ${note.message}
+                    ${note.message?html}
                 </td>
                 <td>
                     <table>
                         <tr>
                             <td>
-                                ${note.userName}
+                                ${note.userName?html}
                             </td>
                             <td>
-                                <a href="/msg?to=${note.userName}">Отправить личное сообщение</a>
+                                <a href="/msg?to=${note.userName?url}">Отправить личное сообщение</a>
                             </td>
                         </tr>
                          <tr>
@@ -43,6 +43,7 @@
     </table>
     <div class="form_container">
         <form id=sendMessageForm action="/save" method="POST" modelAttribute="note">
+            <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
             <div class="form_element">
                 <label for="message">Сообщение:</label>
                 <textarea id="message" name="message"></textarea>

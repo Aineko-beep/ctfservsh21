@@ -7,6 +7,6 @@
 </head>
 <body>
     <h1>Регистрация</h1>
-    <p id="registration_info">Пользователь <i>${firstname} ${lastname}</i> с логином для входа <b>${username}</b> зарегистрирован.</>
+    <p id="registration_info">Пользователь <i>${firstname?html} ${lastname?html}</i> с логином для входа <b>${username?html}</b> зарегистрирован.</>
 </body>
 </html>

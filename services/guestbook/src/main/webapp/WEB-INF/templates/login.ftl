@@ -10,6 +10,7 @@
     <h1>Необходимо ввести login/password</h1>
     <div class="form_container">
         <form id="login" action="/login" method="POST">
+            <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
             <div class="form_element">
                 <label for="username">Имя пользователя:</label>
                 <br/>
@@ -25,6 +26,6 @@
         </form>
     </div>
     <br/>
-    <a href="/static/regform.html">Зарегистрироваться</>
+    <a href="/regform">Зарегистрироваться</>
 </body>
 </html>
